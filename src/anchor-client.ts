@@ -9,95 +9,22 @@ import { analyzeBinary, ProgramAnalysis } from "./binary-analyzer";
 const PROGRAM_ID = new PublicKey("31QevmMYhUm7KiF5VfRoxpEoKY4FsnUCHCyYmEKvg47E");
 // CAPSTONE_IDL 
 const CAPSTONE_IDL = {
-  "address": "31QevmMYhUm7KiF5VfRoxpEoKY4FsnUCHCyYmEKvg47E",
-  "metadata": {
-    "name": "capstone",
-    "version": "0.1.0",
-    "spec": "0.1.0",
-    "description": "Created with Anchor"
-  },
-  "instructions": [
-    {
-      "name": "analysis_setup",
-      "discriminator": [143, 129, 29, 50, 126, 179, 215, 247],
-      "accounts": [
-        { "name": "user", "writable": true, "signer": true },
-        { "name": "user_account", "writable": true, "pda": { "seeds": [{ "kind": "const", "value": [117, 115, 101, 114, 95, 97, 99, 99, 111, 117, 110, 116] }, { "kind": "account", "path": "user" }] } },
-        { "name": "analysis_account", "writable": true, "pda": { "seeds": [{ "kind": "const", "value": [97, 110, 97, 108, 121, 115, 105, 115] }, { "kind": "arg", "path": "timestamp" }, { "kind": "account", "path": "user_account" }] } },
-        { "name": "system_program", "address": "11111111111111111111111111111111" }
-      ],
-      "args": [
-        { "name": "timestamp", "type": "i64" },
-        { "name": "program_name", "type": "string" }
-      ]
-    },
-    {
-      "name": "get_analysis",
-      "discriminator": [202, 82, 157, 17, 61, 66, 106, 19],
-      "accounts": [
-        { "name": "user", "writable": true, "signer": true },
-        { "name": "user_account", "pda": { "seeds": [{ "kind": "const", "value": [117, 115, 101, 114, 95, 97, 99, 99, 111, 117, 110, 116] }, { "kind": "account", "path": "user" }] } },
-        { "name": "analysis_account", "pda": { "seeds": [{ "kind": "const", "value": [97, 110, 97, 108, 121, 115, 105, 115] }, { "kind": "arg", "path": "timestamp" }, { "kind": "account", "path": "user_account" }] } },
-        { "name": "system_program", "address": "11111111111111111111111111111111" }
-      ],
-      "args": [
-        { "name": "timestamp", "type": "i64" }
-      ]
-    },
-    {
-      "name": "request_analysis",
-      "discriminator": [192, 189, 252, 93, 110, 185, 127, 18],
-      "accounts": [
-        { "name": "user", "writable": true, "signer": true },
-        { "name": "user_account", "writable": true, "pda": { "seeds": [{ "kind": "const", "value": [117, 115, 101, 114, 95, 97, 99, 99, 111, 117, 110, 116] }, { "kind": "account", "path": "user" }] } },
-        { "name": "system_program", "address": "11111111111111111111111111111111" }
-      ],
-      "args": []
-    },
-    {
-      "name": "store_results",
-      "discriminator": [242, 193, 238, 102, 4, 169, 159, 5],
-      "accounts": [
-        { "name": "user", "writable": true, "signer": true },
-        { "name": "user_account", "writable": true, "pda": { "seeds": [{ "kind": "const", "value": [117, 115, 101, 114, 95, 97, 99, 99, 111, 117, 110, 116] }, { "kind": "account", "path": "user" }] } },
-        { "name": "analysis_account", "writable": true, "pda": { "seeds": [{ "kind": "const", "value": [97, 110, 97, 108, 121, 115, 105, 115] }, { "kind": "arg", "path": "timestamp" }, { "kind": "account", "path": "user_account" }] } },
-        { "name": "system_program", "address": "11111111111111111111111111111111" }
-      ],
-      "args": [
-        { "name": "timestamp", "type": "i64" },
-        { "name": "deployment_cost", "type": "u64" },
-        { "name": "transaction_cost", "type": "u64" },
-        { "name": "daily_projection", "type": "u64" }
-      ]
-    }
-  ],
+  "version": "0.1.0",
+  "name": "capstone",
+  "instructions": [],
   "accounts": [
-    { "name": "AnalysisData", "discriminator": [216, 190, 255, 110, 70, 203, 57, 17] },
-    { "name": "UserAccount", "discriminator": [211, 33, 136, 16, 186, 110, 242, 127] }
-  ],
-  "types": [
     {
-      "name": "AnalysisData",
+      "name": "analysisData",
       "type": {
         "kind": "struct",
         "fields": [
-          { "name": "program_name", "type": "string" },
-          { "name": "deployment_cost", "type": "u64" },
-          { "name": "transaction_cost", "type": "u64" },
-          { "name": "daily_projection", "type": "u64" },
-          { "name": "status", "type": "bool" },
-          { "name": "timestamp", "type": "i64" },
-          { "name": "bump", "type": "u8" }
-        ]
-      }
-    },
-    {
-      "name": "UserAccount",
-      "type": {
-        "kind": "struct",
-        "fields": [
-          { "name": "user", "type": "pubkey" },
-          { "name": "bump", "type": "u8" }
+          {"name": "programName", "type": "string"},
+          {"name": "deploymentCost", "type": "u64"},
+          {"name": "transactionCost", "type": "u64"},
+          {"name": "dailyProjection", "type": "u64"},
+          {"name": "status", "type": "bool"},
+          {"name": "timestamp", "type": "i64"},
+          {"name": "bump", "type": "u8"}
         ]
       }
     }
