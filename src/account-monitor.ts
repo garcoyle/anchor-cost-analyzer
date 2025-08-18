@@ -1,5 +1,5 @@
-import { PublicKey, Connection, clusterApiUrl } from "@solana/web3.js";
-import { Program, AnchorProvider } from "@coral-xyz/anchor";
+import { PublicKey, Keypair, Connection, clusterApiUrl } from "@solana/web3.js";
+import { Program, AnchorProvider, Wallet } from "@coral-xyz/anchor";
 import * as anchor from "@coral-xyz/anchor";
 import { AnchorClient } from "./anchor-client";
 
@@ -103,7 +103,11 @@ const CAPSTONE_IDL = {
 };
 const anchorClient = new AnchorClient();
 const connection = new Connection(clusterApiUrl("devnet"), "confirmed");
-const provider = AnchorProvider.env();
+//const provider = AnchorProvider.env();
+const backendKeypair = Keypair.generate();
+const wallet = new Wallet(backendKeypair);
+const provider = new AnchorProvider(connection, wallet, {});
+
 const program = new Program(CAPSTONE_IDL as any, PROGRAM_ID, provider);
 export async function monitorAnalysisAccounts() {
   // Use the simpler approach - get all analysis accounts directly

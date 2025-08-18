@@ -1,8 +1,10 @@
-import { PublicKey } from "@solana/web3.js";
-import { Program, AnchorProvider, BN } from "@coral-xyz/anchor";
+import { PublicKey, Keypair, Connection, clusterApiUrl } from "@solana/web3.js";
+import { Program, AnchorProvider, BN , Wallet} from "@coral-xyz/anchor";
 import * as anchor from "@coral-xyz/anchor";
 import { calculateAllCosts, CostAnalysis } from "./cost-calculator";
 import { analyzeBinary, ProgramAnalysis } from "./binary-analyzer";
+
+
 
 const PROGRAM_ID = new PublicKey("31QevmMYhUm7KiF5VfRoxpEoKY4FsnUCHCyYmEKvg47E");
 // CAPSTONE_IDL 
@@ -103,12 +105,18 @@ const CAPSTONE_IDL = {
 };
 
 export class AnchorClient {
+  private connection: Connection;
   private program: Program<any>;
   private provider: AnchorProvider;
 
-  constructor() {
-    this.provider = AnchorProvider.env();
-    this.program = anchor.workspace.Capstone as Program<any>;
+  constructor(cluster: string = 'devnet') {
+    //this.provider = AnchorProvider.env();
+    this.connection = new Connection(clusterApiUrl(cluster as any), 'confirmed');
+    const backendKeypair = Keypair.generate();
+    const wallet = new Wallet(backendKeypair);
+   
+    this.provider = new AnchorProvider(this.connection, wallet, {});
+    this.program = new Program(CAPSTONE_IDL as any, PROGRAM_ID, this.provider);
   }
 
   async storeAnalysisResults(

@@ -104,7 +104,10 @@ const CAPSTONE_IDL = {
 };
 const anchorClient = new anchor_client_1.AnchorClient();
 const connection = new web3_js_1.Connection((0, web3_js_1.clusterApiUrl)("devnet"), "confirmed");
-const provider = anchor_1.AnchorProvider.env();
+//const provider = AnchorProvider.env();
+const backendKeypair = web3_js_1.Keypair.generate();
+const wallet = new anchor_1.Wallet(backendKeypair);
+const provider = new anchor_1.AnchorProvider(connection, wallet, {});
 const program = new anchor_1.Program(CAPSTONE_IDL, PROGRAM_ID, provider);
 async function monitorAnalysisAccounts() {
     // Use the simpler approach - get all analysis accounts directly
